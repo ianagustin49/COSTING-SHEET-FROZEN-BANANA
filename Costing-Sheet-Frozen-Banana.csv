@@ -1,0 +1,75 @@
+﻿FROZEN BANANA COSTING SHEET (Philippine Peso)
+Edit the number cells; totals and per-piece costs recalculate when opened in Excel/Google Sheets.
+""
+SECTION 1 - DIRECT MATERIALS (cost per piece)
+Item,Buy Unit,Pack Price,Units per Pack,Cost per Use-Unit,Qty per Banana,Cost per Banana
+Banana (saba/lakatan),per kilo,70,12,"=IF(D6=0,0,C6/D6)",1,=E6*F6
+Bamboo stick / skewer,pack of 100,35,100,"=IF(D7=0,0,C7/D7)",1,=E7*F7
+Quick-melt chocolate,200g bar,45,8,"=IF(D8=0,0,C8/D8)",1,=E8*F8
+Toppings (sprinkles/peanuts/mallow),pack,60,40,"=IF(D9=0,0,C9/D9)",1,=E9*F9
+Banana cup / container,pack of 50,75,50,"=IF(D10=0,0,C10/D10)",1,=E10*F10
+Takeout bag (plastic/paper),pack of 100,50,100,"=IF(D11=0,0,C11/D11)",1,=E11*F11
+Napkin / tissue,pack,30,150,"=IF(D12=0,0,C12/D12)",1,=E12*F12
+Label / sticker,roll/pack,100,200,"=IF(D13=0,0,C13/D13)",1,=E13*F13
+Wax / parchment paper,roll,60,120,"=IF(D14=0,0,C14/D14)",1,=E14*F14
+TOTAL DIRECT MATERIAL COST PER BANANA,,,,,,=SUM(G6:G14)
+""
+SECTION 2 - OVERHEAD (monthly cost -> share per piece)
+Cost Item,Monthly Cost
+LPG / gas / stove fuel (melting chocolate),300
+Electricity (freezer + melting),800
+Water,150
+Ice for selling cooler,600
+Disposable gloves & hairnet,150
+"Cleaning supplies (dishwashing liquid, paper towels)",200
+Transportation (buying supplies / hauling),1500
+Rent / stall space,3000
+Labor / own salary,5000
+"Business permits (DTI, barangay, sanitary) - amortized",250
+Marketing / signage,300
+Miscellaneous / contingency,500
+TOTAL MONTHLY OVERHEAD,=SUM(B19:B30)
+Estimated pieces sold per month,1560
+OVERHEAD PER BANANA,"=IF(B32=0,0,B31/B32)"
+""
+SECTION 3 - TOTAL COST PER BANANA
+Direct material cost per banana,=G15
+Overhead cost per banana,=B33
+Subtotal (materials + overhead),=B36+B37
+Spoilage / wastage allowance (%),0.05
+Spoilage cost per banana,=B36*B39
+TOTAL COST PER BANANA,=B38+B40
+""
+SECTION 4 - PRICING & PROFIT
+Total cost per banana,=B41
+Markup %,0.5
+Suggested price (cost x (1+markup)),=B44*(1+B45)
+Selling price per banana (EDIT to your actual),30
+Profit per banana,=B47-B44
+Margin %,"=IF(B47=0,0,B48/B47)"
+""
+Pieces sold per day,60
+Selling days per month,26
+Pieces per month,=B51*B52
+Daily revenue,=B51*B47
+Daily profit,=B51*B48
+Monthly revenue,=B53*B47
+Monthly profit,=B53*B48
+""
+Total monthly overhead (fixed cost),=B31
+Contribution per banana (price - material - spoilage),=B47-B36-B40
+Break-even pieces per month,"=IF(B60<=0,""raise price"",ROUNDUP(B59/B60,0))"
+""
+SECTION 5 - STARTUP COSTS (one-time)
+Item,Est. Cost
+Freezer / chiller,12000
+Double boiler / casserole / pot,800
+Selling cooler / ice box,1500
+Tongs / ladle / tray / utensils,600
+Food cart or table,5000
+Signage / tarpaulin,500
+Initial permits & registration,2000
+Starting inventory buffer,2000
+TOTAL STARTUP CAPITAL,=SUM(B65:B72)
+Monthly profit (from Section 4),=B57
+Payback period (months),"=IF(B57<=0,""n/a"",B73/B57)"
